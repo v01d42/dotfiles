@@ -54,10 +54,19 @@
       src = pkgs.fetchFromGitHub {
         owner = "nanaism";
         repo = "yomiyasu";
-        rev = "30ee6041c328ce21d38a7963f667e079a93d7a12";
-        hash = "sha256-s8fAxUIb90mXsibjmOzDKDDxk+Xu/JWIaaDWHsE9JiE=";
+        rev = "5477b4b9da5a08efce256abb1bb64174315fe78e"; # v3.5.0
+        hash = "sha256-4MHI92PN501wqQpDaZ68qMymjU1aP5G25Dz4OfRyDtA=";
       };
       path = "skills/yomiyasu";
+    };
+    skill-creator = {
+      src = pkgs.fetchFromGitHub {
+        owner = "anthropics";
+        repo = "skills";
+        rev = "c82f95bc9d46711013adb11f692bcd915f559ce0";
+        hash = "sha256-nRGOpLtU+chTbXIm5j9nKTLWFhGz4I16NF3f0GAZibU=";
+      };
+      path = "skills/skill-creator";
     };
   };
 
