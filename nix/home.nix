@@ -80,6 +80,7 @@
         (builtins.readDir ../config/claude/skills)));
 in {
   imports = [
+    ./modules/adfontes.nix
     ./modules/editorconfig.nix
     ./modules/efm-langserver.nix
     ./modules/git.nix
