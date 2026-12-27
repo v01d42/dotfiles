@@ -10,8 +10,7 @@ description: |
 
 # Git Skill
 
-Guide for Git operations. For mandatory rules and permissions,
-see `rules/git-github.md`.
+Guide for Git operations.
 
 ## 1. Editing Commit Messages (Rebase)
 
@@ -98,5 +97,4 @@ git rebase --continue
 
 | Resource           | Purpose                        |
 | ------------------ | ------------------------------ |
-| rules/git-github   | Mandatory rules and permissions|
 | skills/github      | GitHub-specific operations     |
