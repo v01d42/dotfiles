@@ -33,18 +33,7 @@ Files and directories described below are located at:
 
 @~/ghq/github.com/v01d42/dotfiles/config/claude/
 
-### 4.1. Rules
-
-Rules are stored in the `rules/` directory, organized by topic.
-
-Claude Code auto-loads these. Codex CLI should reference as needed.
-
-| Rule               | Description                          | When to Reference        |
-| ------------------ | ------------------------------------ | ------------------------ |
-| git-github.md      | Git and GitHub rules (constraints)   | Git/GitHub operations    |
-| markdown.md        | Markdown creation rules              | Markdown creation        |
-
-### 4.2. Skills
+### 4.1. Skills
 
 Skills are stored in the `skills/` directory for specific integrations.
 
