@@ -68,6 +68,18 @@
       };
       path = "skills/skill-creator";
     };
+    # A whole plugin (poteto-mode and the skills and agents it depends on), not
+    # a single skill. Claude Code loads it as pstack@skills-dir, so its skills
+    # are namespaced: /pstack:poteto-mode.
+    pstack = {
+      src = pkgs.fetchFromGitHub {
+        owner = "cursor";
+        repo = "plugins";
+        rev = "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1"; # pstack v0.15.51
+        hash = "sha256-+RaJW4cvR+7SvZq0uh+faBudr1VOwdbv0gTsxJz2e3o=";
+      };
+      path = "harness/pstack/claude-code";
+    };
   };
 
   # Own skills, discovered from the repository. "synced" is what Claude Code
