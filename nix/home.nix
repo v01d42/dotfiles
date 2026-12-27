@@ -347,7 +347,7 @@ in {
   # CI, so neither `git pull` nor `nix flake update` runs here.
   services.home-manager.autoUpgrade = {
     enable = pkgs.stdenv.hostPlatform.isLinux;
-    frequency = "daily";
+    frequency = "*-*-* 06:00:00 Asia/Tokyo";
     useFlake = true;
     flakeUrl = "${dotfilesDir}#ubuntu-${profile}";
     flags = ["--impure"]; # flake.nix reads $USER
