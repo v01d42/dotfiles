@@ -342,6 +342,17 @@ in {
     };
   };
 
+  # Run `home-manager switch` periodically via a systemd user timer.
+  # It applies whatever is checked out in dotfilesDir. flake.lock is updated by
+  # CI, so neither `git pull` nor `nix flake update` runs here.
+  services.home-manager.autoUpgrade = {
+    enable = pkgs.stdenv.hostPlatform.isLinux;
+    frequency = "daily";
+    useFlake = true;
+    flakeUrl = "${dotfilesDir}#ubuntu-${profile}";
+    flags = ["--impure"]; # flake.nix reads $USER
+  };
+
   home.activation = let
     npm = "${pkgs.nodejs}/bin/npm";
     npmPrefix = "${homeDir}/.local";
