@@ -2,10 +2,12 @@
 # The repository is private, so it can't be a flake input: CI has no access to
 # it. Build from the ghq clone instead, and skip everything when it is absent.
 # `adf` needs the clone at runtime anyway, since the articles live there.
+# Enabled only for profile "1" (ubuntu-1).
 {
   config,
   pkgs,
   lib,
+  profile,
   ...
 }: let
   adfontesDir = "${config.home.homeDirectory}/ghq/github.com/v01d42/adfontes";
@@ -18,7 +20,7 @@
     env.ADF_ROOT = adfontesDir;
   };
 in
-  lib.mkIf (builtins.pathExists packageFile) {
+  lib.mkIf (profile == "1" && builtins.pathExists packageFile) {
     home.packages = [(pkgs.callPackage packageFile {})];
 
     programs.zsh.sessionVariables.ADF_ROOT = adfontesDir;
